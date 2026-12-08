@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Locally private game analytics</h1>
+    <p id="error" role="alert" hidden></p>
+    <div id="content"></div>
+    <p class="note">
+      These are aggregate <b>estimates</b> from randomized reports, not decoded individual results.
+      Values are unbiased but noisy and are shown unclipped, so they can be negative or exceed 100%.
+      Score summaries are approximate because scores are reported in bands (band midpoints are used for means).
+      Intervals are 95% normal approximations of the randomization noise only; they do not account for whether attendees are representative.
+      Refreshing this page creates no reports and spends no additional privacy budget.
+    </p>
+  </main>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

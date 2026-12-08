@@ -1,0 +1,20 @@
+body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: #14161b; color: #eee; }
+main { max-width: 900px; margin: 0 auto; padding: 24px; text-align: center; }
+ul { text-align: left; max-width: 600px; margin: 0 auto 24px; line-height: 1.5; }
+button { font-size: 1.2rem; padding: 14px 28px; border: 0; border-radius: 10px; background: #3e63dd; color: #fff; touch-action: manipulation; }
+[hidden] { display: none !important; }
+#error { color: #ff8b8b; font-weight: bold; }
+
+#targets { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin: 24px 0; }
+.target { position: relative; width: 160px; height: 160px; border-radius: 50%; opacity: 0.25; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.target.active { opacity: 1; }
+.target.done { opacity: 0.5; }
+.glow { position: absolute; left: 50%; top: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.55); transform: translate(-50%, -50%); pointer-events: none; }
+#feedback { font-size: 1.4rem; min-height: 2rem; }
+
+/* dashboard */
+table { border-collapse: collapse; margin: 8px auto 24px; }
+th, td { padding: 6px 12px; border-bottom: 1px solid #333; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+.warn { background: #5a4300; padding: 8px 12px; border-radius: 8px; }
+.note { color: #aab; font-size: 0.9rem; max-width: 760px; margin: 8px auto; }

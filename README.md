@@ -1,6 +1,22 @@
 # CS Fair project: locally private game analytics
 
-This repository currently contains a project plan; the game and dashboard have not been implemented yet.
+Status: implementation steps 1-6 code is done (game, privacy module, Go server, dashboard, tests, Python simulation and notebook). Still to do: a real iPad-to-laptop test, the course writeup, the demo video, and the proposal.
+
+## Quick start
+
+Prerequisites: Go 1.22+, Node 20+ (tests only).
+
+```powershell
+go run .          # serves on :8080; prints the dashboard and LAN game URLs
+```
+
+- iPad (Safari): open the printed `http://<laptop-LAN-IP>:8080/` URL. Allow inbound connections in Windows Firewall if prompted.
+- Laptop: open `http://localhost:8080/dashboard.html`. The dashboard and `/api/summary` only answer to loopback requests.
+- Flags: `-addr`, `-data` (default `data`), `-config` (default `config.json`), `-web`.
+- Storage: randomized reports only, in `data/reports.csv` (git-ignored). Delete or move it to reset; the server refuses a file written with a different config.
+- Tests: `npm test` (Go unit/handler tests, JS rules/adapter/privacy tests, and an end-to-end test using a simulated game against the real server).
+- Contract and mechanism details: [docs/CONTRACT.md](docs/CONTRACT.md). Targets and bands live only in [config.json](config.json).
+- Evaluation (synthetic data only, seeded): `python -m venv .venv; .venv\Scripts\pip install -r analysis\requirements.txt`, then from `analysis/` run `..\.venv\Scripts\python test_ldp.py` and open or re-execute [analysis/evaluation.ipynb](analysis/evaluation.ipynb) (`..\.venv\Scripts\jupyter nbconvert --execute --to notebook --inplace evaluation.ipynb`).
 
 ## Problem and approach
 
@@ -44,7 +60,7 @@ The project is a plausible deployment with a reproducible simulation and analysi
 
 - Use seeded synthetic datasets with known score-band distributions and target means. Repeatedly simulate the `N` unary-encoded target-score mechanisms at multiple configured target counts, sample sizes, and total epsilon values, holding the privacy split explicit. Report bias, error or RMSE, uncertainty, and representative plots; include epsilon 2 and a fair-sized sample. Do not use or save actual fair participants' true outcomes as evaluation ground truth.
 - Test that changing the public target list changes the number of game opportunities and report vectors without target-specific code changes. Test statistical estimates against known synthetic truth across repeated runs, including extreme score-band distributions. Explain that changing target count or epsilon changes the privacy/utility tradeoff and that splitting a game-level budget across `N` target reports reduces accuracy compared with spending it on one report.
-- Prepare the required proposal, a reproducible 1–3 page writeup with mathematical mechanism and evaluation, a roughly five-minute demo/presentation video, and the implementation. Document any AI assistance. The course page labels itself Fall 2026 but lists 2025 due dates, so verify current deadlines with the instructor rather than assuming either date is correct.
+- Prepare the required proposal, a reproducible 1–3 page writeup with mathematical mechanism and evaluation, a roughly five-minute demo/presentation video, and the implementation. Document any AI assistance. Deadlines (confirmed): the CS Fair is Friday, Dec 11, 2026; all other deliverables are due Monday, Dec 14, 2026.
 
 ## Implementation steps
 

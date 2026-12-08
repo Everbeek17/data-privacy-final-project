@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Timing Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="intro">
+      <h1>Timing Game</h1>
+      <p>Tap each target when its white glow reaches the edge. Closer to that moment means a higher score.</p>
+      <h2>Before you play</h2>
+      <ul>
+        <li>Your scores are rounded into coarse bands and randomized on this device before anything is sent.</li>
+        <li>Only the randomized values are sent; exact scores and tap times never leave this device.</li>
+        <li>No name or identifier is collected. Abandoned games send nothing.</li>
+        <li>This protects the report contents only, not that you played. Each game you play adds to your privacy cost.</li>
+      </ul>
+      <button id="start">I agree. Start game</button>
+    </section>
+    <section id="play" hidden>
+      <p id="progress"></p>
+      <div id="targets"></div>
+      <p id="feedback"></p>
+    </section>
+    <section id="done" hidden>
+      <h1>Your score: <span id="final"></span></h1>
+      <p id="status"></p>
+      <button id="again">Play again</button>
+    </section>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
